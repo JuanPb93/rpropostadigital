@@ -5,7 +5,7 @@ DESENVOLVEDOR: Juan Pablo de Carvalho Moura Furtado
 AUTOR: Juan Pablo de Carvalho Moura Furtado
 INÍCIO DO DESENVOLVIMENTO: 2026
 IDENTIFICAÇÃO: RESOLVE-RPD-JP-2026
-VERSÃO: 5.7
+VERSÃO: 6.2
 Código desenvolvido originalmente por Juan Pablo de Carvalho Moura Furtado.
 =========================================================
 -->
@@ -286,6 +286,7 @@ Código desenvolvido originalmente por Juan Pablo de Carvalho Moura Furtado.
 <input id="editExistingInput" type="file" accept="application/pdf,.pdf" style="display:none"/>
 <button id="viewUnifiedBtn" class="masterbtn" type="button">VER PROPOSTA</button>
 <button id="downloadUnifiedBtn" class="masterbtn" type="button">BAIXAR PROPOSTA</button>
+<button id="resumoFinanceiroBtn" class="masterbtn" type="button">RESUMO FINANCEIRO</button>
 
     <div class="attachBox">
 <div class="attachActions">
@@ -316,6 +317,7 @@ Código desenvolvido originalmente por Juan Pablo de Carvalho Moura Furtado.
 <div class="mobileBottomBar" aria-label="Ações da proposta">
   <button id="mobileDocsBtn" class="mobileDocsBtn" type="button" aria-label="Abrir documentos">☰</button>
   <button id="mobileViewBtn" class="mobileViewBtn" type="button">VER<br>PROPOSTA</button>
+  <button id="mobileResumoBtn" type="button">RESUMO<br>FINANCEIRO</button>
   <button id="mobileDownloadBtn" class="mobileDownloadBtn" type="button">BAIXAR<br>PROPOSTA</button>
 </div>
 
@@ -438,7 +440,7 @@ Código desenvolvido originalmente por Juan Pablo de Carvalho Moura Furtado.
       wrap.dataset.inst = String(i);
 
       const iframe = document.createElement('iframe');
-      iframe.src = doc.file + '#inst=' + i + '&ts=' + Date.now();
+      iframe.src = doc.file + (docId==='proposta'?'?v=6.4':'') + '#inst=' + i + '&ts=' + Date.now();
       iframe.addEventListener('load', () => {
         try{
           setTimeout(() => {
@@ -1978,7 +1980,7 @@ Código desenvolvido originalmente por Juan Pablo de Carvalho Moura Furtado.
     if(!options.skipCurrentAttachments) await appendAttachments(outDoc);
 
     outDoc.setTitle((pdfFileName || getPdfFileName()).replace(/\.pdf$/i,''));
-    outDoc.setProducer('R-Proposta Digital v5.7 - PDF final editável');
+    outDoc.setProducer('R-Proposta Digital v6.4 - PDF final editável');
 
     const payload = await buildEditablePayloadV342(seq, corePageCount, outDoc.getPageCount(), pdfFileName, options);
     const jsonText = JSON.stringify(payload);
@@ -2792,5 +2794,8 @@ Código desenvolvido originalmente por Juan Pablo de Carvalho Moura Furtado.
 </script>
 
 <script src="rproposta.js"></script>
+<script src="dados_cotacao.js?v=6.4"></script>
+<script src="tabelas_precos.js?v=6.4"></script>
+<script src="resumo-financeiro.js?v=6.4"></script>
 </body>
 </html>
